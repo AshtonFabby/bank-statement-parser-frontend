@@ -28,7 +28,7 @@ export default function Home() {
     setError(null);
 
     const droppedFiles = Array.from(e.dataTransfer.files).filter(
-      (file) => file.type === "application/pdf"
+      (file) => file.type === "application/pdf",
     );
 
     if (droppedFiles.length === 0) {
@@ -47,7 +47,7 @@ export default function Home() {
         setFiles((prev) => [...prev, ...selectedFiles]);
       }
     },
-    []
+    [],
   );
 
   const removeFile = useCallback((index: number) => {
@@ -69,10 +69,13 @@ export default function Home() {
     try {
       setProgress(30);
 
-      const response = await fetch("http://localhost:8000/parse", {
-        method: "POST",
-        body: formData,
-      });
+      const response = await fetch(
+        "https://stingray-app-9m9f4.ondigitalocean.app/parse",
+        {
+          method: "POST",
+          body: formData,
+        },
+      );
 
       setProgress(70);
 
